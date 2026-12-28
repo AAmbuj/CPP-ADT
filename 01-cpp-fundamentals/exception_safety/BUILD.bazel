@@ -1,0 +1,16 @@
+cc_library(
+    name = "exception_safety",
+    hdrs = ["exception_safety.hpp"],
+    includes = ["."],
+    visibility = ["//visibility:public"],
+)
+
+cc_test(
+    name = "exception_safety_test",
+    size = "small",
+    srcs = ["tests/exception_safety_test.cpp"],
+    deps = [
+        ":exception_safety",
+        "@googletest//:gtest_main",
+    ],
+)

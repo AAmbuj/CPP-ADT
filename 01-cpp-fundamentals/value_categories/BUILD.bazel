@@ -1,0 +1,16 @@
+cc_library(
+    name = "value_categories",
+    hdrs = ["value_categories.hpp"],
+    includes = ["."],
+    visibility = ["//visibility:public"],
+)
+
+cc_test(
+    name = "value_categories_test",
+    size = "small",
+    srcs = ["tests/value_categories_test.cpp"],
+    deps = [
+        ":value_categories",
+        "@googletest//:gtest_main",
+    ],
+)
