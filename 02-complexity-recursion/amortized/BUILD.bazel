@@ -1,0 +1,16 @@
+cc_library(
+    name = "amortized",
+    hdrs = ["amortized.hpp"],
+    includes = ["."],
+    visibility = ["//visibility:public"],
+)
+
+cc_test(
+    name = "amortized_test",
+    size = "small",
+    srcs = ["tests/amortized_test.cpp"],
+    deps = [
+        ":amortized",
+        "@googletest//:gtest_main",
+    ],
+)
