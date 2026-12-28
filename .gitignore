@@ -1,0 +1,10 @@
+# Bazel output symlinks
+/bazel-*
+/external
+
+# Local Bazel/bazelisk caches (kept in-workspace so they persist)
+/.bazel-cache
+/.bazelisk-cache
+
+# Personal, machine-specific Bazel overrides
+user.bazelrc
