@@ -1,0 +1,16 @@
+cc_library(
+    name = "constexpr_tmp",
+    hdrs = ["constexpr_tmp.hpp"],
+    includes = ["."],
+    visibility = ["//visibility:public"],
+)
+
+cc_test(
+    name = "constexpr_tmp_test",
+    size = "small",
+    srcs = ["tests/constexpr_tmp_test.cpp"],
+    deps = [
+        ":constexpr_tmp",
+        "@googletest//:gtest_main",
+    ],
+)

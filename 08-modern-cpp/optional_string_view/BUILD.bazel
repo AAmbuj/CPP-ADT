@@ -1,0 +1,16 @@
+cc_library(
+    name = "optional_string_view",
+    hdrs = ["optional_string_view.hpp"],
+    includes = ["."],
+    visibility = ["//visibility:public"],
+)
+
+cc_test(
+    name = "optional_string_view_test",
+    size = "small",
+    srcs = ["tests/optional_string_view_test.cpp"],
+    deps = [
+        ":optional_string_view",
+        "@googletest//:gtest_main",
+    ],
+)
