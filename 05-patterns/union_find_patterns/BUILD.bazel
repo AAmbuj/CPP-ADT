@@ -1,0 +1,16 @@
+cc_library(
+    name = "union_find_patterns",
+    hdrs = ["union_find_patterns.hpp"],
+    includes = ["."],
+    visibility = ["//visibility:public"],
+)
+
+cc_test(
+    name = "union_find_patterns_test",
+    size = "small",
+    srcs = ["tests/union_find_patterns_test.cpp"],
+    deps = [
+        ":union_find_patterns",
+        "@googletest//:gtest_main",
+    ],
+)

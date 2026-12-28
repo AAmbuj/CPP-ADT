@@ -1,0 +1,16 @@
+cc_library(
+    name = "top_k_heap",
+    hdrs = ["top_k_heap.hpp"],
+    includes = ["."],
+    visibility = ["//visibility:public"],
+)
+
+cc_test(
+    name = "top_k_heap_test",
+    size = "small",
+    srcs = ["tests/top_k_heap_test.cpp"],
+    deps = [
+        ":top_k_heap",
+        "@googletest//:gtest_main",
+    ],
+)

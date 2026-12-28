@@ -1,0 +1,16 @@
+cc_library(
+    name = "greedy_intervals",
+    hdrs = ["greedy_intervals.hpp"],
+    includes = ["."],
+    visibility = ["//visibility:public"],
+)
+
+cc_test(
+    name = "greedy_intervals_test",
+    size = "small",
+    srcs = ["tests/greedy_intervals_test.cpp"],
+    deps = [
+        ":greedy_intervals",
+        "@googletest//:gtest_main",
+    ],
+)
