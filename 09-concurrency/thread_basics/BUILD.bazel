@@ -1,0 +1,17 @@
+cc_library(
+    name = "thread_basics",
+    hdrs = ["thread_basics.hpp"],
+    includes = ["."],
+    visibility = ["//visibility:public"],
+)
+
+cc_test(
+    name = "thread_basics_test",
+    size = "small",
+    timeout = "short",
+    srcs = ["tests/thread_basics_test.cpp"],
+    deps = [
+        ":thread_basics",
+        "@googletest//:gtest_main",
+    ],
+)
