@@ -1,0 +1,16 @@
+cc_library(
+    name = "cpp_trivia",
+    hdrs = ["cpp_trivia.hpp"],
+    includes = ["."],
+    visibility = ["//visibility:public"],
+)
+
+cc_test(
+    name = "cpp_trivia_test",
+    size = "small",
+    srcs = ["tests/cpp_trivia_test.cpp"],
+    deps = [
+        ":cpp_trivia",
+        "@googletest//:gtest_main",
+    ],
+)

@@ -1,0 +1,55 @@
+cc_library(
+    name = "lru_cache",
+    hdrs = ["LRUCache.hpp"],
+    includes = ["."],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "lfu_cache",
+    hdrs = ["LFUCache.hpp"],
+    includes = ["."],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "singleton",
+    hdrs = ["Singleton.hpp"],
+    includes = ["."],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "rate_limiter",
+    hdrs = ["RateLimiter.hpp"],
+    includes = ["."],
+    visibility = ["//visibility:public"],
+)
+
+cc_test(
+    name = "lru_cache_test",
+    size = "small",
+    srcs = ["tests/lru_cache_test.cpp"],
+    deps = [":lru_cache", "@googletest//:gtest_main"],
+)
+
+cc_test(
+    name = "lfu_cache_test",
+    size = "small",
+    srcs = ["tests/lfu_cache_test.cpp"],
+    deps = [":lfu_cache", "@googletest//:gtest_main"],
+)
+
+cc_test(
+    name = "singleton_test",
+    size = "small",
+    srcs = ["tests/singleton_test.cpp"],
+    deps = [":singleton", "@googletest//:gtest_main"],
+)
+
+cc_test(
+    name = "rate_limiter_test",
+    size = "small",
+    srcs = ["tests/rate_limiter_test.cpp"],
+    deps = [":rate_limiter", "@googletest//:gtest_main"],
+)
