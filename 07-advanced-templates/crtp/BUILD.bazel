@@ -1,0 +1,16 @@
+cc_library(
+    name = "crtp",
+    hdrs = ["crtp.hpp"],
+    includes = ["."],
+    visibility = ["//visibility:public"],
+)
+
+cc_test(
+    name = "crtp_test",
+    size = "small",
+    srcs = ["tests/crtp_test.cpp"],
+    deps = [
+        ":crtp",
+        "@googletest//:gtest_main",
+    ],
+)
