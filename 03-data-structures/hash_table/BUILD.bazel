@@ -1,0 +1,16 @@
+cc_library(
+    name = "hash_table",
+    hdrs = ["HashMap.hpp"],
+    includes = ["."],
+    visibility = ["//visibility:public"],
+)
+
+cc_test(
+    name = "hash_map_test",
+    size = "small",
+    srcs = ["tests/hash_map_test.cpp"],
+    deps = [
+        ":hash_table",
+        "@googletest//:gtest_main",
+    ],
+)

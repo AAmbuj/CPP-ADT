@@ -1,0 +1,16 @@
+cc_library(
+    name = "design_patterns",
+    hdrs = ["design_patterns.hpp"],
+    includes = ["."],
+    visibility = ["//visibility:public"],
+)
+
+cc_test(
+    name = "design_patterns_test",
+    size = "small",
+    srcs = ["tests/design_patterns_test.cpp"],
+    deps = [
+        ":design_patterns",
+        "@googletest//:gtest_main",
+    ],
+)

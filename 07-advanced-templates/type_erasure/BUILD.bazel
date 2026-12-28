@@ -1,0 +1,16 @@
+cc_library(
+    name = "type_erasure",
+    hdrs = ["type_erasure.hpp"],
+    includes = ["."],
+    visibility = ["//visibility:public"],
+)
+
+cc_test(
+    name = "type_erasure_test",
+    size = "small",
+    srcs = ["tests/type_erasure_test.cpp"],
+    deps = [
+        ":type_erasure",
+        "@googletest//:gtest_main",
+    ],
+)

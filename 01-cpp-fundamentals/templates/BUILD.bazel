@@ -1,0 +1,16 @@
+cc_library(
+    name = "templates",
+    hdrs = ["templates.hpp"],
+    includes = ["."],
+    visibility = ["//visibility:public"],
+)
+
+cc_test(
+    name = "templates_test",
+    size = "small",
+    srcs = ["tests/templates_test.cpp"],
+    deps = [
+        ":templates",
+        "@googletest//:gtest_main",
+    ],
+)

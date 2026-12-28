@@ -1,0 +1,16 @@
+cc_library(
+    name = "dynamic_programming",
+    hdrs = ["dp.hpp"],
+    includes = ["."],
+    visibility = ["//visibility:public"],
+)
+
+cc_test(
+    name = "dp_test",
+    size = "small",
+    srcs = ["tests/dp_test.cpp"],
+    deps = [
+        ":dynamic_programming",
+        "@googletest//:gtest_main",
+    ],
+)

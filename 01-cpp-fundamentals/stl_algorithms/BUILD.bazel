@@ -1,0 +1,16 @@
+cc_library(
+    name = "stl_algorithms",
+    hdrs = ["stl_algorithms.hpp"],
+    includes = ["."],
+    visibility = ["//visibility:public"],
+)
+
+cc_test(
+    name = "stl_algorithms_test",
+    size = "small",
+    srcs = ["tests/stl_algorithms_test.cpp"],
+    deps = [
+        ":stl_algorithms",
+        "@googletest//:gtest_main",
+    ],
+)

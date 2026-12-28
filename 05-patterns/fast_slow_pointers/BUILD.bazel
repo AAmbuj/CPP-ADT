@@ -1,0 +1,16 @@
+cc_library(
+    name = "fast_slow_pointers",
+    hdrs = ["fast_slow_pointers.hpp"],
+    includes = ["."],
+    visibility = ["//visibility:public"],
+)
+
+cc_test(
+    name = "fast_slow_pointers_test",
+    size = "small",
+    srcs = ["tests/fast_slow_pointers_test.cpp"],
+    deps = [
+        ":fast_slow_pointers",
+        "@googletest//:gtest_main",
+    ],
+)

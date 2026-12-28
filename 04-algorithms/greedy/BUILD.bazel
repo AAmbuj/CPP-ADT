@@ -1,0 +1,16 @@
+cc_library(
+    name = "greedy",
+    hdrs = ["greedy.hpp"],
+    includes = ["."],
+    visibility = ["//visibility:public"],
+)
+
+cc_test(
+    name = "greedy_test",
+    size = "small",
+    srcs = ["tests/greedy_test.cpp"],
+    deps = [
+        ":greedy",
+        "@googletest//:gtest_main",
+    ],
+)

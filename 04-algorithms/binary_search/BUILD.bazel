@@ -1,0 +1,16 @@
+cc_library(
+    name = "binary_search",
+    hdrs = ["binary_search.hpp"],
+    includes = ["."],
+    visibility = ["//visibility:public"],
+)
+
+cc_test(
+    name = "binary_search_test",
+    size = "small",
+    srcs = ["tests/binary_search_test.cpp"],
+    deps = [
+        ":binary_search",
+        "@googletest//:gtest_main",
+    ],
+)

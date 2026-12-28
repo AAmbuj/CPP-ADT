@@ -1,0 +1,16 @@
+cc_library(
+    name = "variant_visit",
+    hdrs = ["variant_visit.hpp"],
+    includes = ["."],
+    visibility = ["//visibility:public"],
+)
+
+cc_test(
+    name = "variant_visit_test",
+    size = "small",
+    srcs = ["tests/variant_visit_test.cpp"],
+    deps = [
+        ":variant_visit",
+        "@googletest//:gtest_main",
+    ],
+)

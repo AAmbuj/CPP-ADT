@@ -1,0 +1,16 @@
+cc_library(
+    name = "polymorphism_rtti",
+    hdrs = ["polymorphism_rtti.hpp"],
+    includes = ["."],
+    visibility = ["//visibility:public"],
+)
+
+cc_test(
+    name = "polymorphism_rtti_test",
+    size = "small",
+    srcs = ["tests/polymorphism_rtti_test.cpp"],
+    deps = [
+        ":polymorphism_rtti",
+        "@googletest//:gtest_main",
+    ],
+)

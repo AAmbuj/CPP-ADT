@@ -1,0 +1,16 @@
+cc_library(
+    name = "fenwick_tree",
+    hdrs = ["FenwickTree.hpp"],
+    includes = ["."],
+    visibility = ["//visibility:public"],
+)
+
+cc_test(
+    name = "fenwick_tree_test",
+    size = "small",
+    srcs = ["tests/fenwick_tree_test.cpp"],
+    deps = [
+        ":fenwick_tree",
+        "@googletest//:gtest_main",
+    ],
+)

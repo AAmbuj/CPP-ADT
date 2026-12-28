@@ -1,0 +1,16 @@
+cc_library(
+    name = "smart_pointers",
+    hdrs = ["smart_pointers.hpp"],
+    includes = ["."],
+    visibility = ["//visibility:public"],
+)
+
+cc_test(
+    name = "smart_pointers_test",
+    size = "small",
+    srcs = ["tests/smart_pointers_test.cpp"],
+    deps = [
+        ":smart_pointers",
+        "@googletest//:gtest_main",
+    ],
+)

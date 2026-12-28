@@ -1,0 +1,17 @@
+cc_library(
+    name = "atomic_condvar",
+    hdrs = ["atomic_condvar.hpp"],
+    includes = ["."],
+    visibility = ["//visibility:public"],
+)
+
+cc_test(
+    name = "atomic_condvar_test",
+    size = "small",
+    timeout = "short",
+    srcs = ["tests/atomic_condvar_test.cpp"],
+    deps = [
+        ":atomic_condvar",
+        "@googletest//:gtest_main",
+    ],
+)

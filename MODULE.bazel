@@ -1,0 +1,13 @@
+"""CPP-ADT: a code-first C++ & DSA interview-mastery course.
+
+Built with Bazel's Bzlmod module system. Every data structure and algorithm is an
+independently buildable `cc_library` with its own `cc_test`.
+"""
+
+module(
+    name = "cpp_adt",
+    version = "0.1.0",
+)
+
+# GoogleTest from the Bazel Central Registry: provides @googletest//:gtest_main.
+bazel_dep(name = "googletest", version = "1.15.2")

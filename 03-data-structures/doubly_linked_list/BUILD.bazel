@@ -1,0 +1,16 @@
+cc_library(
+    name = "doubly_linked_list",
+    hdrs = ["DoublyLinkedList.hpp"],
+    includes = ["."],
+    visibility = ["//visibility:public"],
+)
+
+cc_test(
+    name = "doubly_linked_list_test",
+    size = "small",
+    srcs = ["tests/doubly_linked_list_test.cpp"],
+    deps = [
+        ":doubly_linked_list",
+        "@googletest//:gtest_main",
+    ],
+)

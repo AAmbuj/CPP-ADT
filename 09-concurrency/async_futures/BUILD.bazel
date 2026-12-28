@@ -1,0 +1,17 @@
+cc_library(
+    name = "async_futures",
+    hdrs = ["async_futures.hpp"],
+    includes = ["."],
+    visibility = ["//visibility:public"],
+)
+
+cc_test(
+    name = "async_futures_test",
+    size = "small",
+    timeout = "short",
+    srcs = ["tests/async_futures_test.cpp"],
+    deps = [
+        ":async_futures",
+        "@googletest//:gtest_main",
+    ],
+)

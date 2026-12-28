@@ -1,0 +1,16 @@
+cc_library(
+    name = "type_deduction",
+    hdrs = ["type_deduction.hpp"],
+    includes = ["."],
+    visibility = ["//visibility:public"],
+)
+
+cc_test(
+    name = "type_deduction_test",
+    size = "small",
+    srcs = ["tests/type_deduction_test.cpp"],
+    deps = [
+        ":type_deduction",
+        "@googletest//:gtest_main",
+    ],
+)

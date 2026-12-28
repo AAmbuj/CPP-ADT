@@ -1,0 +1,16 @@
+cc_library(
+    name = "bfs_patterns",
+    hdrs = ["bfs_patterns.hpp"],
+    includes = ["."],
+    visibility = ["//visibility:public"],
+)
+
+cc_test(
+    name = "bfs_patterns_test",
+    size = "small",
+    srcs = ["tests/bfs_patterns_test.cpp"],
+    deps = [
+        ":bfs_patterns",
+        "@googletest//:gtest_main",
+    ],
+)

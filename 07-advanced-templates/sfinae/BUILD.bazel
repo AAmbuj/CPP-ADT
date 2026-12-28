@@ -1,0 +1,16 @@
+cc_library(
+    name = "sfinae",
+    hdrs = ["sfinae.hpp"],
+    includes = ["."],
+    visibility = ["//visibility:public"],
+)
+
+cc_test(
+    name = "sfinae_test",
+    size = "small",
+    srcs = ["tests/sfinae_test.cpp"],
+    deps = [
+        ":sfinae",
+        "@googletest//:gtest_main",
+    ],
+)

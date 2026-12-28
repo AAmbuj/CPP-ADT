@@ -1,0 +1,28 @@
+# Bazel configuration for CPP-ADT (Bzlmod module build)
+
+# Bzlmod is the module system used by this repo (default on Bazel 7+, set explicitly).
+common --enable_bzlmod
+
+# Language standard: C++17 for both target and host (tools) compiles.
+build --cxxopt=-std=c++17
+build --host_cxxopt=-std=c++17
+
+# Treat the codebase strictly while learning.
+build --copt=-Wall
+build --copt=-Wextra
+
+# Show failing test logs inline.
+test --test_output=errors
+
+# --------------------------------------------------------------------------
+# Sanitizer config: `bazel test --config=asan //...`
+# Catches memory errors, leaks, and undefined behavior in the ADT internals.
+# --------------------------------------------------------------------------
+build:asan --copt=-fsanitize=address,undefined
+build:asan --copt=-fno-omit-frame-pointer
+build:asan --copt=-g
+build:asan --linkopt=-fsanitize=address,undefined
+build:asan --strip=never
+
+# Allow a personal, git-ignored override file.
+try-import %workspace%/user.bazelrc

@@ -1,0 +1,16 @@
+cc_library(
+    name = "recursion",
+    hdrs = ["recursion.hpp"],
+    includes = ["."],
+    visibility = ["//visibility:public"],
+)
+
+cc_test(
+    name = "recursion_test",
+    size = "small",
+    srcs = ["tests/recursion_test.cpp"],
+    deps = [
+        ":recursion",
+        "@googletest//:gtest_main",
+    ],
+)

@@ -1,0 +1,17 @@
+cc_library(
+    name = "stack",
+    hdrs = ["Stack.hpp"],
+    includes = ["."],
+    visibility = ["//visibility:public"],
+    deps = ["//03-data-structures/dynamic_array"],
+)
+
+cc_test(
+    name = "stack_test",
+    size = "small",
+    srcs = ["tests/stack_test.cpp"],
+    deps = [
+        ":stack",
+        "@googletest//:gtest_main",
+    ],
+)

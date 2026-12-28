@@ -1,0 +1,16 @@
+cc_library(
+    name = "lambdas",
+    hdrs = ["lambdas.hpp"],
+    includes = ["."],
+    visibility = ["//visibility:public"],
+)
+
+cc_test(
+    name = "lambdas_test",
+    size = "small",
+    srcs = ["tests/lambdas_test.cpp"],
+    deps = [
+        ":lambdas",
+        "@googletest//:gtest_main",
+    ],
+)

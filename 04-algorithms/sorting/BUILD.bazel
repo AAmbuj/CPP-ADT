@@ -1,0 +1,16 @@
+cc_library(
+    name = "sorting",
+    hdrs = ["sorting.hpp"],
+    includes = ["."],
+    visibility = ["//visibility:public"],
+)
+
+cc_test(
+    name = "sorting_test",
+    size = "small",
+    srcs = ["tests/sorting_test.cpp"],
+    deps = [
+        ":sorting",
+        "@googletest//:gtest_main",
+    ],
+)

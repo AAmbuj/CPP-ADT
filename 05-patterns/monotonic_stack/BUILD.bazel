@@ -1,0 +1,16 @@
+cc_library(
+    name = "monotonic_stack",
+    hdrs = ["monotonic_stack.hpp"],
+    includes = ["."],
+    visibility = ["//visibility:public"],
+)
+
+cc_test(
+    name = "monotonic_stack_test",
+    size = "small",
+    srcs = ["tests/monotonic_stack_test.cpp"],
+    deps = [
+        ":monotonic_stack",
+        "@googletest//:gtest_main",
+    ],
+)

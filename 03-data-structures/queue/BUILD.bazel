@@ -1,0 +1,17 @@
+cc_library(
+    name = "queue",
+    hdrs = ["Queue.hpp"],
+    includes = ["."],
+    visibility = ["//visibility:public"],
+    deps = ["//03-data-structures/singly_linked_list"],
+)
+
+cc_test(
+    name = "queue_test",
+    size = "small",
+    srcs = ["tests/queue_test.cpp"],
+    deps = [
+        ":queue",
+        "@googletest//:gtest_main",
+    ],
+)
