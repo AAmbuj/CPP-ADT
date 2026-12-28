@@ -1,0 +1,16 @@
+cc_library(
+    name = "two_pointer",
+    hdrs = ["two_pointer.hpp"],
+    includes = ["."],
+    visibility = ["//visibility:public"],
+)
+
+cc_test(
+    name = "two_pointer_test",
+    size = "small",
+    srcs = ["tests/two_pointer_test.cpp"],
+    deps = [
+        ":two_pointer",
+        "@googletest//:gtest_main",
+    ],
+)

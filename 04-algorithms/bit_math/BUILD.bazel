@@ -1,0 +1,16 @@
+cc_library(
+    name = "bit_math",
+    hdrs = ["bit_math.hpp"],
+    includes = ["."],
+    visibility = ["//visibility:public"],
+)
+
+cc_test(
+    name = "bit_math_test",
+    size = "small",
+    srcs = ["tests/bit_math_test.cpp"],
+    deps = [
+        ":bit_math",
+        "@googletest//:gtest_main",
+    ],
+)

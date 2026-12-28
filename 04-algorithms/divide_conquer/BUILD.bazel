@@ -1,0 +1,16 @@
+cc_library(
+    name = "divide_conquer",
+    hdrs = ["divide_conquer.hpp"],
+    includes = ["."],
+    visibility = ["//visibility:public"],
+)
+
+cc_test(
+    name = "divide_conquer_test",
+    size = "small",
+    srcs = ["tests/divide_conquer_test.cpp"],
+    deps = [
+        ":divide_conquer",
+        "@googletest//:gtest_main",
+    ],
+)

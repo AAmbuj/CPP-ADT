@@ -1,0 +1,16 @@
+cc_library(
+    name = "backtracking",
+    hdrs = ["backtracking.hpp"],
+    includes = ["."],
+    visibility = ["//visibility:public"],
+)
+
+cc_test(
+    name = "backtracking_test",
+    size = "small",
+    srcs = ["tests/backtracking_test.cpp"],
+    deps = [
+        ":backtracking",
+        "@googletest//:gtest_main",
+    ],
+)
