@@ -1,0 +1,16 @@
+cc_library(
+    name = "operator_overloading",
+    hdrs = ["operator_overloading.hpp"],
+    includes = ["."],
+    visibility = ["//visibility:public"],
+)
+
+cc_test(
+    name = "operator_overloading_test",
+    size = "small",
+    srcs = ["tests/operator_overloading_test.cpp"],
+    deps = [
+        ":operator_overloading",
+        "@googletest//:gtest_main",
+    ],
+)

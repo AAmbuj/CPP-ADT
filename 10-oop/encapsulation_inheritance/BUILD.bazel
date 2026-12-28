@@ -1,0 +1,16 @@
+cc_library(
+    name = "encapsulation_inheritance",
+    hdrs = ["encapsulation_inheritance.hpp"],
+    includes = ["."],
+    visibility = ["//visibility:public"],
+)
+
+cc_test(
+    name = "encapsulation_inheritance_test",
+    size = "small",
+    srcs = ["tests/encapsulation_inheritance_test.cpp"],
+    deps = [
+        ":encapsulation_inheritance",
+        "@googletest//:gtest_main",
+    ],
+)
