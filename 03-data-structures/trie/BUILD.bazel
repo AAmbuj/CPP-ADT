@@ -1,0 +1,16 @@
+cc_library(
+    name = "trie",
+    hdrs = ["Trie.hpp"],
+    includes = ["."],
+    visibility = ["//visibility:public"],
+)
+
+cc_test(
+    name = "trie_test",
+    size = "small",
+    srcs = ["tests/trie_test.cpp"],
+    deps = [
+        ":trie",
+        "@googletest//:gtest_main",
+    ],
+)

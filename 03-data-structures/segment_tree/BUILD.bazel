@@ -1,0 +1,16 @@
+cc_library(
+    name = "segment_tree",
+    hdrs = ["SegmentTree.hpp"],
+    includes = ["."],
+    visibility = ["//visibility:public"],
+)
+
+cc_test(
+    name = "segment_tree_test",
+    size = "small",
+    srcs = ["tests/segment_tree_test.cpp"],
+    deps = [
+        ":segment_tree",
+        "@googletest//:gtest_main",
+    ],
+)

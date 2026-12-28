@@ -1,0 +1,16 @@
+cc_library(
+    name = "avl_tree",
+    hdrs = ["AVLTree.hpp"],
+    includes = ["."],
+    visibility = ["//visibility:public"],
+)
+
+cc_test(
+    name = "avl_tree_test",
+    size = "small",
+    srcs = ["tests/avl_tree_test.cpp"],
+    deps = [
+        ":avl_tree",
+        "@googletest//:gtest_main",
+    ],
+)

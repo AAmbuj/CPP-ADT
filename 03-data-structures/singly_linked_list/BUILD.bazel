@@ -1,0 +1,16 @@
+cc_library(
+    name = "singly_linked_list",
+    hdrs = ["SinglyLinkedList.hpp"],
+    includes = ["."],
+    visibility = ["//visibility:public"],
+)
+
+cc_test(
+    name = "singly_linked_list_test",
+    size = "small",
+    srcs = ["tests/singly_linked_list_test.cpp"],
+    deps = [
+        ":singly_linked_list",
+        "@googletest//:gtest_main",
+    ],
+)

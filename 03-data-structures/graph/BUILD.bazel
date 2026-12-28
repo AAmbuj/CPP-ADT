@@ -1,0 +1,16 @@
+cc_library(
+    name = "graph",
+    hdrs = ["Graph.hpp"],
+    includes = ["."],
+    visibility = ["//visibility:public"],
+)
+
+cc_test(
+    name = "graph_test",
+    size = "small",
+    srcs = ["tests/graph_test.cpp"],
+    deps = [
+        ":graph",
+        "@googletest//:gtest_main",
+    ],
+)
